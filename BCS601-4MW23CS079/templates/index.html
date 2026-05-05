@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Utility App</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    text-align: center;
+    color: white;
+}
+.card {
+    background: white;
+    color: black;
+    padding: 20px;
+    width: 300px;
+    margin: auto;
+    border-radius: 10px;
+}
+input, button {
+    margin: 10px;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Student Utility App</h1>
+
+<a href="/?tab=add">Add</a> |
+<a href="/?tab=evenodd">Even/Odd</a> |
+<a href="/?tab=temp">Temperature</a>
+
+<div class="card">
+
+{% if active == "add" %}
+<form method="post">
+<input name="num1" placeholder="Number 1"><br>
+<input name="num2" placeholder="Number 2"><br>
+<button>Add</button>
+</form>
+{% endif %}
+
+{% if active == "evenodd" %}
+<form method="post">
+<input name="num" placeholder="Enter number"><br>
+<button>Check</button>
+</form>
+{% endif %}
+
+{% if active == "temp" %}
+<form method="post">
+<input name="celsius" placeholder="Celsius"><br>
+<button>Convert</button>
+</form>
+{% endif %}
+
+<h3>{{ result }}</h3>
+
+</div>
+
+</body>
+</html>
